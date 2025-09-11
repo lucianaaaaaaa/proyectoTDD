@@ -12,8 +12,10 @@ document.getElementById("ticket-form").addEventListener("submit", (event) => {
     if (perdido) {
         const penalidad = tarifa.mostrarPenalidad();
         document.getElementById("resultado-penalidad").innerText = `Penalidad: ${penalidad}`;
+        document.getElementById("hora-ingreso-section").style.display = "none"; 
     } else {
         document.getElementById("resultado-penalidad").innerText = ""; 
+        document.getElementById("hora-ingreso-section").style.display = "block"; 
     }
 });
 
