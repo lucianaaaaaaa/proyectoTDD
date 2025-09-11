@@ -190,12 +190,12 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "50882a696e901171e00fc60bd7e3ac09dbc47a92",
     "author": "lucianaaaaaaa",
     "commit": {
       "date": "2025-09-11T05:00:06.000Z",
       "message": "feat: Implementar tope máximo diario de 50 Bs",
-      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/50882a696e901171e00fc60bd7e3ac09dbc47a92"
     },
     "stats": {
       "total": 19,
@@ -205,6 +205,25 @@
     },
     "coverage": 71.43,
     "test_count": 8,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "lucianaaaaaaa",
+    "commit": {
+      "date": "2025-09-11T05:13:04.000Z",
+      "message": "refactor: Redondeo de horas",
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 13,
+      "additions": 10,
+      "deletions": 3,
+      "date": "2025-09-11"
+    },
+    "coverage": 71.43,
+    "test_count": 9,
     "failed_tests": 0,
     "conclusion": "success"
   }

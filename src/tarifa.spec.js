@@ -47,4 +47,11 @@ describe("Tarifa", () => {
         tarifa.registrarHoraSalida("2025-09-11T20:00:00");
         expect(tarifa.calcularTarifaBase()).toBe("Tarifa base: Bs 50");
     });
+    it("Calcular tarifa base redondeando hacia arriba", () => {
+        const tarifa = new Tarifa();
+        tarifa.registrarHoraIngreso("2025-09-11T10:30:00");
+        tarifa.registrarHoraSalida("2025-09-11T13:45:00");
+        expect(tarifa.calcularTarifaBase()).toBe("Tarifa base: Bs 40");
+    });
+
 });

@@ -53,7 +53,7 @@ class Tarifa {
 
     calcularTarifaBase() {
         const diferenciaMilisegundos = this.fechaHoraSalida - this.fechaHoraIngreso;
-        const diferenciaHoras = Math.floor(diferenciaMilisegundos / (1000 * 60 * 60));
+        const diferenciaHoras = Math.ceil(diferenciaMilisegundos / (1000 * 60 * 60));
 
         let tarifaBase = diferenciaHoras * this.tarifaPorHora;
         if(tarifaBase > this.topeMaximoPorDia) {
@@ -74,7 +74,7 @@ class Tarifa {
         }
 
         const diferenciaMilisegundos = this.fechaHoraSalida - this.fechaHoraIngreso;
-        const diferenciaHoras = Math.floor(diferenciaMilisegundos / (1000 * 60 * 60)); 
+        const diferenciaHoras = Math.ceil(diferenciaMilisegundos / (1000 * 60 * 60)); 
 
         let tarifaNocturna = diferenciaHoras * this.tarifaNocturnaPorHora;
         if(tarifaNocturna > this.topeMaximoPorDia) {

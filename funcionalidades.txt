@@ -6,7 +6,7 @@
 6. Calcular y mostrar tarifa base por hora
 7. Calcular y mostrar tarifa nocturna (22:00–06:00)
 8. Aplicar y Mostrar tope maximo por dia
-10. Redondeo de horas y mostrar monto redondeado
+10. Redondeo de horas y mostrar monto
 11. Redondeo monetario y mostrar monto final redondeado
 12. Mostrar desglose por dia
 
