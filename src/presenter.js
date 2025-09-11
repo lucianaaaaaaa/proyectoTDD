@@ -16,6 +16,7 @@ document.getElementById("ticket-form").addEventListener("submit", (event) => {
     } else {
         document.getElementById("resultado-penalidad").innerText = ""; 
         document.getElementById("hora-ingreso-section").style.display = "block"; 
+        document.getElementById("hora-salida-section").style.display = "block";
     }
 });
 
@@ -23,4 +24,10 @@ document.getElementById("registrar-hora-ingreso").addEventListener("click", () =
     const hora = document.getElementById("hora-ingreso").value; 
     const mensaje = tarifa.registrarHoraIngreso(hora);
     document.getElementById("resultado-hora-ingreso").innerText = mensaje;
+});
+
+document.getElementById("registrar-hora-salida").addEventListener("click", () => {
+    const hora = document.getElementById("hora-salida").value; 
+    const mensaje = tarifa.registrarHoraSalida(hora);
+    document.getElementById("resultado-hora-salida").innerText = mensaje;
 });

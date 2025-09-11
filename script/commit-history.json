@@ -76,12 +76,12 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "af3a8d694c4dd1ac7d8d764af8d3dfd92cb4e0b5",
     "author": "lucianaaaaaaa",
     "commit": {
       "date": "2025-09-11T03:22:02.000Z",
       "message": "fix: Mostrar ingreso de hora solo si el ticket no fue perdido",
-      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/af3a8d694c4dd1ac7d8d764af8d3dfd92cb4e0b5"
     },
     "stats": {
       "total": 4,
@@ -91,6 +91,25 @@
     },
     "coverage": 100,
     "test_count": 4,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "lucianaaaaaaa",
+    "commit": {
+      "date": "2025-09-11T03:35:05.000Z",
+      "message": "feat: Registrar y mostrar hora de salida",
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 31,
+      "additions": 30,
+      "deletions": 1,
+      "date": "2025-09-11"
+    },
+    "coverage": 100,
+    "test_count": 5,
     "failed_tests": 0,
     "conclusion": "success"
   }

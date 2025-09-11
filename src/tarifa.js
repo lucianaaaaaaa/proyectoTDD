@@ -3,6 +3,7 @@ class Tarifa {
         this.ticketPerdido = false; 
         this.penalidad = 80;
         this.horaIngreso = null; 
+        this.horaSalida = null;
     }
 
     indicarPerdido(perdido) {
@@ -32,6 +33,15 @@ class Tarifa {
     mostrarHoraIngreso() {
         return `Hora de ingreso: ${this.horaIngreso}`;
     } 
+
+    registrarHoraSalida(hora) {
+        this.horaSalida = hora;
+        return `Hora de salida registrada: ${this.horaSalida}`; 
+    }
+
+    mostrarHoraSalida() {
+        return `Hora de salida: ${this.horaSalida}`;
+    }
 }
 
 export default Tarifa;
