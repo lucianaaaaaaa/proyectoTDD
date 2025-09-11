@@ -8,4 +8,10 @@ describe("Tarifa", () => {
         tarifa.indicarPerdido(false);
         expect(tarifa.showTarifa()).toBe("El ticket no fue perdido");
     });
+
+    it("Mostrar penalidad por ticket perdido", () => {
+        const tarifa = new Tarifa();
+        tarifa.indicarPerdido(true);
+        expect(tarifa.mostrarPenalidad()).toBe(80);
+    });
 });
