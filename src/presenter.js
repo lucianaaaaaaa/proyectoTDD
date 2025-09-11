@@ -18,6 +18,7 @@ document.getElementById("ticket-form").addEventListener("submit", (event) => {
         document.getElementById("hora-ingreso-section").style.display = "block"; 
         document.getElementById("hora-salida-section").style.display = "block";
         document.getElementById("tarifa-base-section").style.display = "block";
+        document.getElementById("tarifa-nocturna-section").style.display = "block";
     }
 });
 
@@ -36,4 +37,9 @@ document.getElementById("registrar-hora-salida").addEventListener("click", () =>
 document.getElementById("calcular-tarifa-base").addEventListener("click", () => {
     const mensaje = tarifa.calcularTarifaBase();
     document.getElementById("resultado-tarifa-base").innerText = mensaje;
+});
+
+document.getElementById("calcular-tarifa-nocturna").addEventListener("click", () => {
+    const mensaje = tarifa.calcularTarifaNocturna();
+    document.getElementById("resultado-tarifa-nocturna").innerText = mensaje;
 });

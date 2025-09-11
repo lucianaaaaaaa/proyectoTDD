@@ -43,4 +43,15 @@ describe("Tarifa", () => {
         tarifa.registrarHoraSalida("13:00");
         expect(tarifa.calcularTarifaBase()).toBe("Tarifa base: Bs 30");
     });
+    it("Calcular y mostrar tarifa nocturna por hora", () =>
+    {
+        const tarifa = new Tarifa();
+        tarifa.registrarHoraIngreso("22:00");
+        tarifa.registrarHoraSalida("23:00");
+        expect(tarifa.calcularTarifaNocturna()).toBe("Tarifa nocturna: Bs 6");
+        tarifa.registrarHoraIngreso("20:00");
+        tarifa.registrarHoraSalida("21:00");
+        expect(tarifa.calcularTarifaNocturna()).toBe("La tarifa nocturna solo se aplica entre las 22:00 y las 6:00.");
+
+    });
 });
