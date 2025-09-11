@@ -2,7 +2,7 @@
 2. Mostrar penalidad por perdida de ticket
 3. Registrar y mostrar hora de ingreso
 4. Registrar y mostrar hora de salida
-5. Validar que la hora de salida no sea anterior a la de entrada
+5. Validar y mostrar que la hora de salida no sea anterior a la de entrada
 6. Calcular y mostrar tarifa base por hora
 7. Calcular y mostrar tarifa nocturna
 8. Aplicar y Mostrar tope maximo por dia

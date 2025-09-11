@@ -95,12 +95,12 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "4eba42bcef0dee7cbb9dad59c9a3aab7877ee6cc",
     "author": "lucianaaaaaaa",
     "commit": {
       "date": "2025-09-11T03:35:05.000Z",
       "message": "feat: Registrar y mostrar hora de salida",
-      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/4eba42bcef0dee7cbb9dad59c9a3aab7877ee6cc"
     },
     "stats": {
       "total": 31,
@@ -110,6 +110,25 @@
     },
     "coverage": 100,
     "test_count": 5,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "lucianaaaaaaa",
+    "commit": {
+      "date": "2025-09-11T03:49:10.000Z",
+      "message": "feat: Validar y mostrar que la hora de salida no sea anterior a la de entrada",
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 19,
+      "additions": 16,
+      "deletions": 3,
+      "date": "2025-09-11"
+    },
+    "coverage": 100,
+    "test_count": 6,
     "failed_tests": 0,
     "conclusion": "success"
   }

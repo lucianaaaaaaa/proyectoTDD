@@ -28,4 +28,13 @@ describe("Tarifa", () => {
         tarifa.registrarHoraSalida(hora);
         expect(tarifa.mostrarHoraSalida()).toBe(`Hora de salida: ${hora}`); 
     });
+
+    it("Validar que la hora de salida no sea anterior a la de ingreso", () => {
+        const tarifa = new Tarifa();
+        tarifa.registrarHoraIngreso("10:30");
+        const resultado1 = tarifa.registrarHoraSalida("09:00");
+        expect(resultado1).toBe("Error: La hora de salida no puede ser anterior o igual a la hora de ingreso.");
+        const resultado2 = tarifa.registrarHoraSalida("11:00");
+        expect(resultado2).toBe("Hora de salida registrada: 11:00");
+    });
 });

@@ -35,8 +35,12 @@ class Tarifa {
     } 
 
     registrarHoraSalida(hora) {
-        this.horaSalida = hora;
-        return `Hora de salida registrada: ${this.horaSalida}`; 
+        if(hora <= this.horaIngreso){
+            return "Error: La hora de salida no puede ser anterior o igual a la hora de ingreso.";
+        }else{
+            this.horaSalida = hora;
+            return `Hora de salida registrada: ${this.horaSalida}`;
+        }
     }
 
     mostrarHoraSalida() {
