@@ -209,12 +209,12 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "f79b238e10c8579e6527e48ee599e340cca028ac",
     "author": "lucianaaaaaaa",
     "commit": {
       "date": "2025-09-11T05:13:04.000Z",
       "message": "refactor: Redondeo de horas",
-      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/f79b238e10c8579e6527e48ee599e340cca028ac"
     },
     "stats": {
       "total": 13,
@@ -224,6 +224,25 @@
     },
     "coverage": 71.43,
     "test_count": 9,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "lucianaaaaaaa",
+    "commit": {
+      "date": "2025-09-11T05:32:16.000Z",
+      "message": "feat: Añadir redondeo a dos decimales en la tarifa y mostrar monto final con dos cifras decimales",
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 24,
+      "additions": 18,
+      "deletions": 6,
+      "date": "2025-09-11"
+    },
+    "coverage": 71.11,
+    "test_count": 10,
     "failed_tests": 0,
     "conclusion": "success"
   }

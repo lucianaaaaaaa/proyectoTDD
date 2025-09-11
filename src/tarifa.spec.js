@@ -12,7 +12,7 @@ describe("Tarifa", () => {
     it("Mostrar penalidad por ticket perdido", () => {
         const tarifa = new Tarifa();
         tarifa.indicarPerdido(true);
-        expect(tarifa.mostrarPenalidad()).toBe(80);
+        expect(tarifa.mostrarPenalidad()).toBe(80.00);
     });
 
     it("Registrar y mostrar hora de ingreso", () => {
@@ -39,19 +39,25 @@ describe("Tarifa", () => {
         const tarifa = new Tarifa();
         tarifa.registrarHoraIngreso("2025-09-11T10:30:00");
         tarifa.registrarHoraSalida("2025-09-11T13:30:00"); 
-        expect(tarifa.calcularTarifaBase()).toBe("Tarifa base: Bs 30");
+        expect(tarifa.calcularTarifaBase()).toBe("Tarifa base: Bs 30.00");
     });
     it("Aplicar y mostrar tope maximo diario en tarifa base", () => {
         const tarifa = new Tarifa();
         tarifa.registrarHoraIngreso("2025-09-11T08:00:00");
         tarifa.registrarHoraSalida("2025-09-11T20:00:00");
-        expect(tarifa.calcularTarifaBase()).toBe("Tarifa base: Bs 50");
+        expect(tarifa.calcularTarifaBase()).toBe("Tarifa base: Bs 50.00");
     });
     it("Calcular tarifa base redondeando hacia arriba", () => {
         const tarifa = new Tarifa();
         tarifa.registrarHoraIngreso("2025-09-11T10:30:00");
         tarifa.registrarHoraSalida("2025-09-11T13:45:00");
-        expect(tarifa.calcularTarifaBase()).toBe("Tarifa base: Bs 40");
+        expect(tarifa.calcularTarifaBase()).toBe("Tarifa base: Bs 40.00");
+    });
+    it("Calcular tarifa redondeo monetario final", () => {
+        const tarifa = new Tarifa();
+        tarifa.registrarHoraIngreso("2025-09-11T10:30:00");
+        tarifa.registrarHoraSalida("2025-09-11T13:33:00");
+        expect(tarifa.calcularTarifaBase()).toBe("Tarifa base: Bs 40.00");
     });
 
 });

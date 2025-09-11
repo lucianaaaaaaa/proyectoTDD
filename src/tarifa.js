@@ -51,6 +51,10 @@ class Tarifa {
         return `Hora de salida: ${this.fechaHoraSalida.toLocaleString()}`;
     }
 
+    redondearMonto(monto) {
+        return parseFloat(monto.toFixed(2));
+    }
+
     calcularTarifaBase() {
         const diferenciaMilisegundos = this.fechaHoraSalida - this.fechaHoraIngreso;
         const diferenciaHoras = Math.ceil(diferenciaMilisegundos / (1000 * 60 * 60));
@@ -59,7 +63,8 @@ class Tarifa {
         if(tarifaBase > this.topeMaximoPorDia) {
             tarifaBase = this.topeMaximoPorDia;
         }
-        return `Tarifa base: Bs ${tarifaBase}`;
+        const final=this.redondearMonto(tarifaBase);
+        return `Tarifa base: Bs ${final.toFixed(2)}`;
     }
 
     calcularTarifaNocturna() {
@@ -80,7 +85,8 @@ class Tarifa {
         if(tarifaNocturna > this.topeMaximoPorDia) {
             tarifaNocturna = this.topeMaximoPorDia;
         }
-        return `Tarifa nocturna: Bs ${tarifaNocturna}`;
+        const final=this.redondearMonto(tarifaNocturna);
+        return `Tarifa nocturna: Bs ${final.toFixed(2)}`;
     }
 }
 
