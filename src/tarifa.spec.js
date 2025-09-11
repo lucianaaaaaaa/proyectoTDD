@@ -59,5 +59,16 @@ describe("Tarifa", () => {
         tarifa.registrarHoraSalida("2025-09-11T13:33:00");
         expect(tarifa.calcularTarifaBase()).toBe("Tarifa base: Bs 40.00");
     });
+    it("Calcular desglose por día cuando la estadía cruza varios días", () => {
+        const tarifa = new Tarifa();
+        tarifa.registrarHoraIngreso("2025-09-11T10:30:00");
+        tarifa.registrarHoraSalida("2025-09-13T12:30:00");
 
+        const desgloses = tarifa.calcularDesglosePorDia();
+
+        expect(desgloses.length).toBe(3);
+        expect(desgloses[0]).toEqual({ dia: "11/9/2025", horas: 14, tarifa: 50 });
+        expect(desgloses[1]).toEqual({ dia: "12/9/2025", horas: 24, tarifa: 50 });
+        expect(desgloses[2]).toEqual({ dia: "13/9/2025", horas: 13, tarifa: 50 });
+    });
 });

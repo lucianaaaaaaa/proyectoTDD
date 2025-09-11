@@ -119,6 +119,49 @@ class Tarifa {
             return this.calcularTarifaBase();
         }
     }
+
+    calcularDesglosePorDia() {
+        const inicio = new Date(this.fechaHoraIngreso);
+        const fin = new Date(this.fechaHoraSalida);
+
+        const desgloses = [];
+        let total = 0;
+
+        while (inicio < fin) {
+            const siguienteDia = new Date(inicio);
+            siguienteDia.setDate(inicio.getDate() + 1);
+            siguienteDia.setHours(0, 0, 0, 0);
+
+            const finDia = siguienteDia < fin ? siguienteDia : fin;
+            const horas = Math.ceil((finDia - inicio) / (1000 * 60 * 60));
+
+            let tarifaDia = 0;
+            for (let hora = inicio.getHours(); hora < inicio.getHours() + horas; hora++) {
+                const horaNormalizada = hora % 24;
+                if (horaNormalizada >= 22 || horaNormalizada < 6) {
+                    tarifaDia += this.tarifaNocturnaPorHora;
+                } else {
+                    tarifaDia += this.tarifaPorHora;
+                }
+            }
+
+            if (tarifaDia > this.topeMaximoPorDia) {
+                tarifaDia = this.topeMaximoPorDia;
+            }
+
+            desgloses.push({
+                dia: inicio.toLocaleDateString("es-ES"),
+                horas,
+                tarifa: this.redondearMonto(tarifaDia)
+            });
+
+            total += tarifaDia;
+            inicio.setDate(inicio.getDate() + 1);
+            inicio.setHours(0, 0, 0, 0);
+        }
+
+        return desgloses;
+    }
 }
 
 export default Tarifa;

@@ -27,5 +27,20 @@ document.getElementById("registrar-hora-salida").addEventListener("click", () =>
 });
 
 document.getElementById("calcular-tarifa").addEventListener("click", () => {
-    document.getElementById("resultado-tarifa").innerText = tarifa.calcularTarifaPorHorario();
+    const resultadoTarifa = tarifa.calcularTarifaPorHorario();
+    document.getElementById("resultado-tarifa").innerText = resultadoTarifa;
+
+    const desgloses = tarifa.calcularDesglosePorDia();
+    if (desgloses.length > 1) {
+        const desgloseContainer = document.createElement("div");
+        desgloseContainer.innerHTML = "<h3>Desglose por día:</h3>";
+
+        desgloses.forEach(({ dia, horas, tarifa }) => {
+            const detalle = document.createElement("p");
+            detalle.innerText = `Día: ${dia}, Horas: ${horas}, Tarifa: Bs ${tarifa.toFixed(2)}`;
+            desgloseContainer.appendChild(detalle);
+        });
+
+        document.getElementById("resultado-tarifa").appendChild(desgloseContainer);
+    }
 });

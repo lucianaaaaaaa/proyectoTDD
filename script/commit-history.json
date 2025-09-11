@@ -247,12 +247,12 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "fc81d347f5b1ea72d742275976c888a4cc2422d5",
     "author": "lucianaaaaaaa",
     "commit": {
       "date": "2025-09-11T06:47:16.000Z",
       "message": "refactor: simplificar presenter",
-      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/fc81d347f5b1ea72d742275976c888a4cc2422d5"
     },
     "stats": {
       "total": 69,
@@ -262,6 +262,25 @@
     },
     "coverage": 58.18,
     "test_count": 10,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "lucianaaaaaaa",
+    "commit": {
+      "date": "2025-09-11T06:58:15.000Z",
+      "message": "feat: añadir cálculo y desglose por día cuando la estadía cruza varios días",
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 71,
+      "additions": 70,
+      "deletions": 1,
+      "date": "2025-09-11"
+    },
+    "coverage": 70.89,
+    "test_count": 11,
     "failed_tests": 0,
     "conclusion": "success"
   }
