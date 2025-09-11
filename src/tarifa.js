@@ -89,6 +89,32 @@ class Tarifa {
         return `Tarifa nocturna: Bs ${final.toFixed(2)}`;
     }
 
+    obtenerTextoPenalidad() {
+        return this.ticketPerdido ? `Penalidad: ${this.mostrarPenalidad()}` : "";
+    }
+
+    obtenerVisibilidadSecciones() {
+        return {
+            penalidadVisible: this.ticketPerdido,
+            ingresoVisible: !this.ticketPerdido,
+            salidaVisible: !this.ticketPerdido,
+            calcularTarifaVisible: !this.ticketPerdido
+        };
+    }
+
+    calcularDesgloseHTML() {
+        const desgloses = this.calcularDesglosePorDia();
+        if (desgloses.length <= 1) {
+            return "";
+        }
+
+        let html = "<h3>Desglose por día:</h3>";
+        desgloses.forEach(({ dia, horas, tarifa }) => {
+            html += `<p>Día: ${dia}, Horas: ${horas}, Tarifa: Bs ${tarifa.toFixed(2)}</p>`;
+        });
+        return html;
+    }
+
     determinarSeccionesVisibles() {
         if (this.ticketPerdido) {
             return {

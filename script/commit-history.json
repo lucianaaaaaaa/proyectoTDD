@@ -266,12 +266,12 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "30bce8d066d0062fd70b4d00fd4602be592a3161",
     "author": "lucianaaaaaaa",
     "commit": {
       "date": "2025-09-11T06:58:15.000Z",
       "message": "feat: añadir cálculo y desglose por día cuando la estadía cruza varios días",
-      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/30bce8d066d0062fd70b4d00fd4602be592a3161"
     },
     "stats": {
       "total": 71,
@@ -280,6 +280,25 @@
       "date": "2025-09-11"
     },
     "coverage": 70.89,
+    "test_count": 11,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "lucianaaaaaaa",
+    "commit": {
+      "date": "2025-09-11T07:06:39.000Z",
+      "message": "refactor: presenter",
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 47,
+      "additions": 32,
+      "deletions": 15,
+      "date": "2025-09-11"
+    },
+    "coverage": 63.64,
     "test_count": 11,
     "failed_tests": 0,
     "conclusion": "success"
