@@ -88,6 +88,37 @@ class Tarifa {
         const final=this.redondearMonto(tarifaNocturna);
         return `Tarifa nocturna: Bs ${final.toFixed(2)}`;
     }
+
+    determinarSeccionesVisibles() {
+        if (this.ticketPerdido) {
+            return {
+                penalidadVisible: true,
+                ingresoVisible: false,
+                salidaVisible: false,
+                calcularTarifaVisible: false
+            };
+        } else {
+            return {
+                penalidadVisible: false,
+                ingresoVisible: true,
+                salidaVisible: true,
+                calcularTarifaVisible: true
+            };
+        }
+    }
+
+    calcularTarifaPorHorario() {
+        const horaIngreso = this.fechaHoraIngreso.getHours();
+        const horaSalida = this.fechaHoraSalida.getHours();
+        const esIngresoNocturno = horaIngreso >= 22 || horaIngreso < 6;
+        const esSalidaNocturna = horaSalida >= 22 || horaSalida < 6;
+
+        if (esIngresoNocturno && esSalidaNocturna) {
+            return this.calcularTarifaNocturna();
+        } else {
+            return this.calcularTarifaBase();
+        }
+    }
 }
 
 export default Tarifa;

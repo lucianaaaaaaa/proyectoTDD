@@ -228,12 +228,12 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "b42dc8dffa1fc3fde38f48424e74652783f78fbd",
     "author": "lucianaaaaaaa",
     "commit": {
       "date": "2025-09-11T05:32:16.000Z",
       "message": "feat: Añadir redondeo a dos decimales en la tarifa y mostrar monto final con dos cifras decimales",
-      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/b42dc8dffa1fc3fde38f48424e74652783f78fbd"
     },
     "stats": {
       "total": 24,
@@ -242,6 +242,25 @@
       "date": "2025-09-11"
     },
     "coverage": 71.11,
+    "test_count": 10,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "lucianaaaaaaa",
+    "commit": {
+      "date": "2025-09-11T06:47:16.000Z",
+      "message": "refactor: simplificar presenter",
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 69,
+      "additions": 41,
+      "deletions": 28,
+      "date": "2025-09-11"
+    },
+    "coverage": 58.18,
     "test_count": 10,
     "failed_tests": 0,
     "conclusion": "success"
