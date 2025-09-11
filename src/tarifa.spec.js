@@ -1,0 +1,11 @@
+import Tarifa from "./tarifa";
+
+describe("Tarifa", () => {
+    it("Indicar y mostrar si el ticket fue perdido o no", () => {
+        const tarifa = new Tarifa();
+        tarifa.indicarPerdido(true);
+        expect(tarifa.showTarifa()).toBe("El ticket fue perdido");
+        tarifa.indicarPerdido(false);
+        expect(tarifa.showTarifa()).toBe("El ticket no fue perdido");
+    });
+});

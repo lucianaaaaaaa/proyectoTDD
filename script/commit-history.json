@@ -1,11 +1,11 @@
 [
   {
-    "sha": "HEAD",
+    "sha": "9661969cac7ba8acb69c3ca7ffc0e2738c66c927",
     "author": "lucianaaaaaaa",
     "commit": {
       "date": "2025-09-11T01:44:28.000Z",
       "message": "feat: funcionalidades.txt",
-      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/9661969cac7ba8acb69c3ca7ffc0e2738c66c927"
     },
     "stats": {
       "total": 2143,
@@ -15,6 +15,25 @@
     },
     "coverage": 100,
     "test_count": 1,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "lucianaaaaaaa",
+    "commit": {
+      "date": "2025-09-11T02:32:02.000Z",
+      "message": "feat: Implementar funcionalidad para indicar y mostrar si el ticket fue perdido o no, incluyendo ajustes en lógica, pruebas unitarias y conexión con la interfaz de usuario",
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 73,
+      "additions": 50,
+      "deletions": 23,
+      "date": "2025-09-11"
+    },
+    "coverage": 100,
+    "test_count": 2,
     "failed_tests": 0,
     "conclusion": "success"
   }

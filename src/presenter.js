@@ -1,15 +1,10 @@
-import sumar from "./sumador";
+import Tarifa from "./tarifa";
 
-const first = document.querySelector("#primer-numero");
-const second = document.querySelector("#segundo-numero");
-const form = document.querySelector("#sumar-form");
-const div = document.querySelector("#resultado-div");
+const tarifa = new Tarifa();
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  const firstNumber = Number.parseInt(first.value);
-  const secondNumber = Number.parseInt(second.value);
-
-  div.innerHTML = "<p>" + sumar(firstNumber, secondNumber) + "</p>";
+document.getElementById("ticket-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const perdido = document.getElementById("ticket-perdido").value === "true";
+    const resultado = tarifa.indicarPerdido(perdido);
+    document.getElementById("resultado-ticket").innerText = resultado;
 });

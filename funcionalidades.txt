@@ -1,4 +1,4 @@
-1. Indicar si el ticket fue perdido o no
+1. Indicar y mostrar si el ticket fue perdido o no
 2. Mostrar penalidad por perdida de ticket
 3. Registrar y mostrar hora de ingreso
 4. Registrar y mostrar hora de salida
