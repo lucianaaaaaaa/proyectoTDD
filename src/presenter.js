@@ -17,6 +17,7 @@ document.getElementById("ticket-form").addEventListener("submit", (event) => {
         document.getElementById("resultado-penalidad").innerText = ""; 
         document.getElementById("hora-ingreso-section").style.display = "block"; 
         document.getElementById("hora-salida-section").style.display = "block";
+        document.getElementById("tarifa-base-section").style.display = "block";
     }
 });
 
@@ -30,4 +31,9 @@ document.getElementById("registrar-hora-salida").addEventListener("click", () =>
     const hora = document.getElementById("hora-salida").value; 
     const mensaje = tarifa.registrarHoraSalida(hora);
     document.getElementById("resultado-hora-salida").innerText = mensaje;
+});
+
+document.getElementById("calcular-tarifa-base").addEventListener("click", () => {
+    const mensaje = tarifa.calcularTarifaBase();
+    document.getElementById("resultado-tarifa-base").innerText = mensaje;
 });

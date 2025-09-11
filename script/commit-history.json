@@ -114,12 +114,12 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "b06fe7014bc89709b704281e610b886f505866d3",
     "author": "lucianaaaaaaa",
     "commit": {
       "date": "2025-09-11T03:49:10.000Z",
       "message": "feat: Validar y mostrar que la hora de salida no sea anterior a la de entrada",
-      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/b06fe7014bc89709b704281e610b886f505866d3"
     },
     "stats": {
       "total": 19,
@@ -129,6 +129,25 @@
     },
     "coverage": 100,
     "test_count": 6,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "lucianaaaaaaa",
+    "commit": {
+      "date": "2025-09-11T04:01:28.000Z",
+      "message": "feat: Calcular y mostrar tarifa base por hora",
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 26,
+      "additions": 26,
+      "deletions": 0,
+      "date": "2025-09-11"
+    },
+    "coverage": 100,
+    "test_count": 7,
     "failed_tests": 0,
     "conclusion": "success"
   }

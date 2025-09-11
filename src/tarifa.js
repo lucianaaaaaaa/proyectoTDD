@@ -4,6 +4,7 @@ class Tarifa {
         this.penalidad = 80;
         this.horaIngreso = null; 
         this.horaSalida = null;
+        this.tarifaPorHora = 10;
     }
 
     indicarPerdido(perdido) {
@@ -45,6 +46,14 @@ class Tarifa {
 
     mostrarHoraSalida() {
         return `Hora de salida: ${this.horaSalida}`;
+    }
+
+    calcularTarifaBase() {
+        const [horaIngresoHoras]=this.horaIngreso.split(':').map(Number);
+        const [horaSalidaHoras]=this.horaSalida.split(':').map(Number);
+        const horasEstacionado = horaSalidaHoras - horaIngresoHoras;
+        const tariBase= horasEstacionado * this.tarifaPorHora;
+        return `Tarifa base: Bs ${tariBase}`;
     }
 }
 

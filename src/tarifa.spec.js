@@ -37,4 +37,10 @@ describe("Tarifa", () => {
         const resultado2 = tarifa.registrarHoraSalida("11:00");
         expect(resultado2).toBe("Hora de salida registrada: 11:00");
     });
+    it("Calcular y mostrar tarifa base por hora (sin redondeo)", () => {
+        const tarifa = new Tarifa();
+        tarifa.registrarHoraIngreso("10:00");
+        tarifa.registrarHoraSalida("13:00");
+        expect(tarifa.calcularTarifaBase()).toBe("Tarifa base: Bs 30");
+    });
 });
