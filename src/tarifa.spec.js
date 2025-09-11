@@ -14,4 +14,11 @@ describe("Tarifa", () => {
         tarifa.indicarPerdido(true);
         expect(tarifa.mostrarPenalidad()).toBe(80);
     });
+
+    it("Registrar y mostrar hora de ingreso", () => {
+        const tarifa = new Tarifa();
+        const hora = "10:30 AM";
+        tarifa.registrarHoraIngreso(hora);
+        expect(tarifa.mostrarHoraIngreso()).toBe(`Hora de ingreso: ${hora}`); 
+    });
 });

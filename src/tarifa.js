@@ -2,6 +2,7 @@ class Tarifa {
     constructor() {
         this.ticketPerdido = false; 
         this.penalidad = 80;
+        this.horaIngreso = null; 
     }
 
     indicarPerdido(perdido) {
@@ -22,6 +23,15 @@ class Tarifa {
             return this.penalidad;
         }
     }
+
+    registrarHoraIngreso(hora) {
+        this.horaIngreso = hora;
+        return `Hora de ingreso registrada: ${this.horaIngreso}`; 
+    }
+
+    mostrarHoraIngreso() {
+        return `Hora de ingreso: ${this.horaIngreso}`;
+    } 
 }
 
 export default Tarifa;

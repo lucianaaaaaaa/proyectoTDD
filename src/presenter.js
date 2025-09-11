@@ -16,3 +16,9 @@ document.getElementById("ticket-form").addEventListener("submit", (event) => {
         document.getElementById("resultado-penalidad").innerText = ""; 
     }
 });
+
+document.getElementById("registrar-hora-ingreso").addEventListener("click", () => {
+    const hora = document.getElementById("hora-ingreso").value; 
+    const mensaje = tarifa.registrarHoraIngreso(hora);
+    document.getElementById("resultado-hora-ingreso").innerText = mensaje;
+});
