@@ -6,6 +6,7 @@ class Tarifa {
         this.fechaHoraSalida = null;
         this.tarifaPorHora = 10;
         this.tarifaNocturnaPorHora = 6;
+        this.topeMaximoPorDia = 50;
     }
 
     indicarPerdido(perdido) {
@@ -54,7 +55,10 @@ class Tarifa {
         const diferenciaMilisegundos = this.fechaHoraSalida - this.fechaHoraIngreso;
         const diferenciaHoras = Math.floor(diferenciaMilisegundos / (1000 * 60 * 60));
 
-        const tarifaBase = diferenciaHoras * this.tarifaPorHora;
+        let tarifaBase = diferenciaHoras * this.tarifaPorHora;
+        if(tarifaBase > this.topeMaximoPorDia) {
+            tarifaBase = this.topeMaximoPorDia;
+        }
         return `Tarifa base: Bs ${tarifaBase}`;
     }
 
@@ -72,7 +76,10 @@ class Tarifa {
         const diferenciaMilisegundos = this.fechaHoraSalida - this.fechaHoraIngreso;
         const diferenciaHoras = Math.floor(diferenciaMilisegundos / (1000 * 60 * 60)); 
 
-        const tarifaNocturna = diferenciaHoras * this.tarifaNocturnaPorHora;
+        let tarifaNocturna = diferenciaHoras * this.tarifaNocturnaPorHora;
+        if(tarifaNocturna > this.topeMaximoPorDia) {
+            tarifaNocturna = this.topeMaximoPorDia;
+        }
         return `Tarifa nocturna: Bs ${tarifaNocturna}`;
     }
 }

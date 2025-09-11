@@ -38,7 +38,13 @@ describe("Tarifa", () => {
     it("Calcular tarifa base con fechas", () => {
         const tarifa = new Tarifa();
         tarifa.registrarHoraIngreso("2025-09-11T10:30:00");
-        tarifa.registrarHoraSalida("2025-09-11T13:30:00"); // 3 horas
+        tarifa.registrarHoraSalida("2025-09-11T13:30:00"); 
         expect(tarifa.calcularTarifaBase()).toBe("Tarifa base: Bs 30");
+    });
+    it("Aplicar y mostrar tope maximo diario en tarifa base", () => {
+        const tarifa = new Tarifa();
+        tarifa.registrarHoraIngreso("2025-09-11T08:00:00");
+        tarifa.registrarHoraSalida("2025-09-11T20:00:00");
+        expect(tarifa.calcularTarifaBase()).toBe("Tarifa base: Bs 50");
     });
 });

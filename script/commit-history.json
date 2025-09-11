@@ -171,12 +171,12 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "c86489212cc2d5480d6a638511bb4bff89cd6ec2",
     "author": "lucianaaaaaaa",
     "commit": {
       "date": "2025-09-11T04:43:20.000Z",
       "message": "feat: Unificar cálculo de tarifa en un solo botón, determinando automáticamente entre tarifa base y nocturna",
-      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/c86489212cc2d5480d6a638511bb4bff89cd6ec2"
     },
     "stats": {
       "total": 145,
@@ -186,6 +186,25 @@
     },
     "coverage": 72.97,
     "test_count": 7,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "lucianaaaaaaa",
+    "commit": {
+      "date": "2025-09-11T05:00:06.000Z",
+      "message": "feat: Implementar tope máximo diario de 50 Bs",
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 19,
+      "additions": 16,
+      "deletions": 3,
+      "date": "2025-09-11"
+    },
+    "coverage": 71.43,
+    "test_count": 8,
     "failed_tests": 0,
     "conclusion": "success"
   }
