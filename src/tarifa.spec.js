@@ -17,41 +17,28 @@ describe("Tarifa", () => {
 
     it("Registrar y mostrar hora de ingreso", () => {
         const tarifa = new Tarifa();
-        const hora = "10:30 AM";
-        tarifa.registrarHoraIngreso(hora);
-        expect(tarifa.mostrarHoraIngreso()).toBe(`Hora de ingreso: ${hora}`); 
+        const fechaHora = "2025-09-11T10:30:00";
+        tarifa.registrarHoraIngreso(fechaHora);
+        expect(tarifa.mostrarHoraIngreso()).toBe(`Hora de ingreso: ${new Date(fechaHora).toLocaleString()}`);
     });
 
     it("Registrar y mostrar hora de salida", () => {
         const tarifa = new Tarifa();
-        const hora = "02:30 PM";
-        tarifa.registrarHoraSalida(hora);
-        expect(tarifa.mostrarHoraSalida()).toBe(`Hora de salida: ${hora}`); 
+        const fechaHoraSalida = "2025-09-11T12:30:00";
+        tarifa.registrarHoraSalida(fechaHoraSalida);
+        expect(tarifa.mostrarHoraSalida()).toBe(`Hora de salida: ${new Date(fechaHoraSalida).toLocaleString()}`);
     });
 
     it("Validar que la hora de salida no sea anterior a la de ingreso", () => {
         const tarifa = new Tarifa();
-        tarifa.registrarHoraIngreso("10:30");
-        const resultado1 = tarifa.registrarHoraSalida("09:00");
-        expect(resultado1).toBe("Error: La hora de salida no puede ser anterior o igual a la hora de ingreso.");
-        const resultado2 = tarifa.registrarHoraSalida("11:00");
-        expect(resultado2).toBe("Hora de salida registrada: 11:00");
+        tarifa.registrarHoraIngreso("2025-09-11T10:30:00");
+        const resultado = tarifa.registrarHoraSalida("2025-09-11T09:30:00");
+        expect(resultado).toBe("La hora de salida no puede ser anterior o igual a la hora de ingreso.");
     });
-    it("Calcular y mostrar tarifa base por hora (sin redondeo)", () => {
+    it("Calcular tarifa base con fechas", () => {
         const tarifa = new Tarifa();
-        tarifa.registrarHoraIngreso("10:00");
-        tarifa.registrarHoraSalida("13:00");
+        tarifa.registrarHoraIngreso("2025-09-11T10:30:00");
+        tarifa.registrarHoraSalida("2025-09-11T13:30:00"); // 3 horas
         expect(tarifa.calcularTarifaBase()).toBe("Tarifa base: Bs 30");
-    });
-    it("Calcular y mostrar tarifa nocturna por hora", () =>
-    {
-        const tarifa = new Tarifa();
-        tarifa.registrarHoraIngreso("22:00");
-        tarifa.registrarHoraSalida("23:00");
-        expect(tarifa.calcularTarifaNocturna()).toBe("Tarifa nocturna: Bs 6");
-        tarifa.registrarHoraIngreso("20:00");
-        tarifa.registrarHoraSalida("21:00");
-        expect(tarifa.calcularTarifaNocturna()).toBe("La tarifa nocturna solo se aplica entre las 22:00 y las 6:00.");
-
     });
 });

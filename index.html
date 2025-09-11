@@ -18,26 +18,21 @@
 
     <div id="hora-ingreso-section" style="display: none;">
       <label for="hora-ingreso">Ingrese la hora de ingreso:</label>
-      <input type="time" id="hora-ingreso" />
+      <input type="datetime-local" id="hora-ingreso" />
       <button id="registrar-hora-ingreso">Registrar Hora de Ingreso</button>
       <div id="resultado-hora-ingreso"></div>
     </div>
 
     <div id="hora-salida-section" style="display: none;">
       <label for="hora-salida">Ingrese la hora de salida:</label>
-      <input type="time" id="hora-salida" />
+      <input type="datetime-local" id="hora-salida" />
       <button id="registrar-hora-salida">Registrar Hora de Salida</button>
       <div id="resultado-hora-salida"></div>
     </div>
-    <div id="tarifa-base-section" style="display: none;">
-      <button id="calcular-tarifa-base">Calcular Tarifa Base</button>
-      <div id="resultado-tarifa-base"></div>
-    </div>
-    
-    <div id="tarifa-nocturna-section" style="display: none;">
-      <button id="calcular-tarifa-nocturna">Calcular Tarifa Nocturna</button>
-      <div id="resultado-tarifa-nocturna"></div>
-    </div>
+    <div id="calcular-tarifa-section" style="display: none;">
+  <button id="calcular-tarifa">Calcular Tarifa</button>
+  <div id="resultado-tarifa"></div>
+</div>
 
     <script type="module" src="./src/presenter.js"></script>
   </body>

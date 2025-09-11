@@ -2,8 +2,8 @@ class Tarifa {
     constructor() {
         this.ticketPerdido = false; 
         this.penalidad = 80;
-        this.horaIngreso = null; 
-        this.horaSalida = null;
+        this.fechaHoraIngreso = null;
+        this.fechaHoraSalida = null;
         this.tarifaPorHora = 10;
         this.tarifaNocturnaPorHora = 6;
     }
@@ -27,54 +27,53 @@ class Tarifa {
         }
     }
 
-    registrarHoraIngreso(hora) {
-        this.horaIngreso = hora;
-        return `Hora de ingreso registrada: ${this.horaIngreso}`; 
+    registrarHoraIngreso(fechaHora) {
+        this.fechaHoraIngreso = new Date(fechaHora);
+        return `Hora de ingreso registrada: ${this.fechaHoraIngreso.toLocaleString()}`; 
     }
 
     mostrarHoraIngreso() {
-        return `Hora de ingreso: ${this.horaIngreso}`;
-    } 
+        return `Hora de ingreso: ${this.fechaHoraIngreso.toLocaleString()}`;
+    }
 
-    registrarHoraSalida(hora) {
-        if (hora <= this.horaIngreso) {
-            return "Error: La hora de salida no puede ser anterior o igual a la hora de ingreso.";
-        } else {
-            this.horaSalida = hora;
-            return `Hora de salida registrada: ${this.horaSalida}`;
+    registrarHoraSalida(fechaHora) {
+        const fechaHoraSalida = new Date(fechaHora);
+
+        if (fechaHoraSalida <= this.fechaHoraIngreso) {
+            return "La hora de salida no puede ser anterior o igual a la hora de ingreso.";
         }
+        this.fechaHoraSalida = fechaHoraSalida;
+        return `Hora de salida registrada: ${this.fechaHoraSalida.toLocaleString()}`;
     }
 
     mostrarHoraSalida() {
-        return `Hora de salida: ${this.horaSalida}`;
+        return `Hora de salida: ${this.fechaHoraSalida.toLocaleString()}`;
     }
 
     calcularTarifaBase() {
-        const [horaIngresoHoras] = this.horaIngreso.split(':').map(Number);
-        const [horaSalidaHoras] = this.horaSalida.split(':').map(Number);
-        const horasEstacionado = horaSalidaHoras - horaIngresoHoras;
-        const tariBase = horasEstacionado * this.tarifaPorHora;
-        return `Tarifa base: Bs ${tariBase}`;
+        const diferenciaMilisegundos = this.fechaHoraSalida - this.fechaHoraIngreso;
+        const diferenciaHoras = Math.floor(diferenciaMilisegundos / (1000 * 60 * 60));
+
+        const tarifaBase = diferenciaHoras * this.tarifaPorHora;
+        return `Tarifa base: Bs ${tarifaBase}`;
     }
 
     calcularTarifaNocturna() {
-        if (!this.horaIngreso || !this.horaSalida) {
-            return "Debe registrar la hora de ingreso y salida para calcular la tarifa nocturna.";
-        }
+        const horaIngreso = this.fechaHoraIngreso.getHours();
+        const horaSalida = this.fechaHoraSalida.getHours();
 
-        const [horaIngresoHoras] = this.horaIngreso.split(':').map(Number);
-        const [horaSalidaHoras] = this.horaSalida.split(':').map(Number);
-
-        const esIngresoNocturno = horaIngresoHoras >= 22 || horaIngresoHoras < 6;
-        const esSalidaNocturna = horaSalidaHoras >= 22 || horaSalidaHoras < 6;
+        const esIngresoNocturno = horaIngreso >= 22 || horaIngreso < 6;
+        const esSalidaNocturna = horaSalida >= 22 || horaSalida < 6;
 
         if (!esIngresoNocturno || !esSalidaNocturna) {
             return "La tarifa nocturna solo se aplica entre las 22:00 y las 6:00.";
         }
 
-        const horasEstacionado = horaSalidaHoras - horaIngresoHoras;
-        const tariNocturna = horasEstacionado * this.tarifaNocturnaPorHora;
-        return `Tarifa nocturna: Bs ${tariNocturna}`;
+        const diferenciaMilisegundos = this.fechaHoraSalida - this.fechaHoraIngreso;
+        const diferenciaHoras = Math.floor(diferenciaMilisegundos / (1000 * 60 * 60)); 
+
+        const tarifaNocturna = diferenciaHoras * this.tarifaNocturnaPorHora;
+        return `Tarifa nocturna: Bs ${tarifaNocturna}`;
     }
 }
 

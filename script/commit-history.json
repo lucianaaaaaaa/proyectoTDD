@@ -152,12 +152,12 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "29469a78e01577e49f931366aa0c52487aaa6ab6",
     "author": "lucianaaaaaaa",
     "commit": {
       "date": "2025-09-11T04:33:57.000Z",
       "message": "feat: Calcular y mostrar tarifa nocturna",
-      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/29469a78e01577e49f931366aa0c52487aaa6ab6"
     },
     "stats": {
       "total": 55,
@@ -167,6 +167,25 @@
     },
     "coverage": 97.37,
     "test_count": 8,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "lucianaaaaaaa",
+    "commit": {
+      "date": "2025-09-11T04:43:20.000Z",
+      "message": "feat: Unificar cálculo de tarifa en un solo botón, determinando automáticamente entre tarifa base y nocturna",
+      "url": "https://github.com/lucianaaaaaaa/proyectoTDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 145,
+      "additions": 65,
+      "deletions": 80,
+      "date": "2025-09-11"
+    },
+    "coverage": 72.97,
+    "test_count": 7,
     "failed_tests": 0,
     "conclusion": "success"
   }
